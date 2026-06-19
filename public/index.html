@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Miriam Rodrigues — Cabeleireira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,400;1,6..96,500;1,6..96,600&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0B0A09;
+    --ink-2:#15120F;
+    --cream:#F5EFE5;
+    --bone:#E6DCCC;
+    --muted:#A89A86;
+    --gold:#C9A24A;
+    --gold-bright:#E7C977;
+    --rose:#C98C7A;
+    --line:rgba(245,239,229,.14);
+    --maxw:1320px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Archivo',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  ::selection{background:var(--gold);color:var(--ink)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--gold),var(--gold-bright));box-shadow:0 0 14px rgba(201,162,74,.8)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .serif{font-family:'Bodoni Moda',Georgia,serif}
+  .kicker{
+    font-family:'Archivo',sans-serif;
+    font-weight:600;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    font-size:clamp(10px,1.05vw,12.5px);
+    color:var(--gold);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .4s var(--ease),border-color .4s var(--ease),padding .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(11,10,9,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;transition:padding .4s var(--ease)}
+  header.scrolled .nav{padding:14px 0}
+  .brand{display:flex;align-items:center;gap:13px;font-family:'Bodoni Moda',serif}
+  .brand .mono{
+    width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:1px;color:var(--gold);
+    flex:none;
+  }
+  .brand b{font-weight:600;font-size:17px;letter-spacing:.02em}
+  .brand span{display:block;font-family:'Archivo';font-size:9.5px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-top:1px}
+  nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+  nav ul a{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--bone);opacity:.82;transition:opacity .25s,color .25s;position:relative}
+  nav ul a:hover{opacity:1;color:var(--gold-bright)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:'Archivo';font-weight:600;font-size:13.5px;letter-spacing:.03em;
+    padding:13px 22px;border-radius:100px;cursor:pointer;border:0;
+    transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 0 0 0 rgba(201,162,74,.5)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(201,162,74,.7)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-2px)}
+  .nav .btn{padding:11px 20px}
+  /* lively gold / whatsapp CTAs */
+  .btn-gold{position:relative;overflow:hidden;isolation:isolate}
+  .btn-gold::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.6) 50%,transparent 75%);transform:translateX(-130%)}
+  .btn-gold:hover::after{animation:sheen .9s var(--ease)}
+  @keyframes sheen{to{transform:translateX(130%)}}
+  .btn-wa{animation:pulseGold 2.4s ease-in-out infinite}
+  .btn-wa:hover{animation-play-state:paused}
+  @keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,.5)}50%{box-shadow:0 0 0 12px rgba(201,162,74,0)}}
+  .wa-ic{width:17px;height:17px;fill:currentColor;flex:none}
+  .hamb{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+  .hamb span{width:24px;height:2px;background:var(--cream);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:stretch;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;width:100%;align-items:stretch}
+  .hero-left{
+    position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;
+    padding:120px clamp(20px,5vw,72px) 60px clamp(20px,5vw,64px);
+  }
+  .hero-tag{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+  .hero-tag .ln{height:1px;width:54px;background:var(--gold)}
+  .hero h1{
+    font-family:'Bodoni Moda',serif;font-weight:500;line-height:.92;
+    font-size:clamp(54px,8.4vw,138px);letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  .hero h1 .it{font-style:italic;font-weight:500;text-transform:none;display:block;color:var(--gold-bright);font-size:.62em;letter-spacing:0;margin-top:.04em}
+  .hero-sub{
+    max-width:430px;margin:30px 0 38px;color:var(--bone);opacity:.82;
+    font-size:clamp(15px,1.55vw,17.5px);line-height:1.6;font-weight:300;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:36px;margin-top:54px;flex-wrap:wrap}
+  .hero-meta .m b{font-family:'Bodoni Moda',serif;font-size:30px;font-weight:600;color:var(--gold-bright);display:block;line-height:1}
+  .hero-meta .m span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:7px;display:block}
+
+  .hero-right{position:relative;overflow:hidden;z-index:2}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:contrast(1.04) saturate(1.04);animation:kenburns 20s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  .hero::after{content:"";position:absolute;left:-8%;top:14%;width:46vw;height:46vw;z-index:1;background:radial-gradient(circle,rgba(201,162,74,.18),transparent 62%);filter:blur(34px);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(18%,12%) scale(1.25)}}
+  .hero-right::before{content:"";position:absolute;inset:0;z-index:2;
+    background:linear-gradient(100deg,var(--ink) 0%,rgba(11,10,9,.55) 18%,rgba(11,10,9,0) 46%),
+               linear-gradient(0deg,rgba(11,10,9,.5),rgba(11,10,9,0) 40%)}
+  .cover-tag{position:absolute;z-index:4;right:clamp(18px,3vw,40px);top:clamp(96px,14vh,150px);text-align:right}
+  .cover-tag .yr{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(40px,5vw,72px);line-height:.9;color:var(--cream);opacity:.92}
+  .cover-tag small{display:block;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:600}
+  .cover-badge{
+    position:absolute;z-index:5;right:clamp(18px,3vw,40px);bottom:clamp(40px,6vh,70px);
+    width:128px;height:128px;border-radius:50%;border:1px solid var(--gold);
+    display:grid;place-items:center;text-align:center;background:rgba(11,10,9,.32);backdrop-filter:blur(3px);
+    animation:spinBadge 26s linear infinite;
+  }
+  .cover-badge p{font-family:'Bodoni Moda',serif;font-style:italic;font-size:14px;color:var(--gold-bright);line-height:1.25}
+  .cover-badge p b{display:block;font-style:normal;font-weight:700;font-size:24px;color:var(--cream)}
+  @keyframes spinBadge{to{transform:rotate(0)}} /* badge static, ring rotates */
+  .cover-badge .ring{position:absolute;inset:-14px;animation:spin 22s linear infinite}
+  .cover-badge .ring text{font-family:'Archivo';font-size:11.2px;letter-spacing:3.5px;fill:var(--muted);text-transform:uppercase;font-weight:600}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* scroll cue */
+  .scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:9px}
+  .scrollcue span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .scrollcue i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+  .scrollcue i::after{content:"";position:absolute;top:-40px;left:0;width:1px;height:40px;background:var(--gold-bright);animation:cue 2.2s var(--ease) infinite}
+  @keyframes cue{0%{top:-40px}60%,100%{top:40px}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--gold);color:var(--ink);overflow:hidden;border-top:1px solid #00000022;border-bottom:1px solid #00000022}
+  .marquee-track{display:flex;gap:0;white-space:nowrap;animation:scrollX 32s linear infinite;will-change:transform}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(18px,2.4vw,30px);padding:16px 0;display:flex;align-items:center;text-transform:uppercase;letter-spacing:.02em}
+  .marquee-track span::after{content:"✦";font-size:.55em;margin:0 clamp(22px,3vw,46px);color:var(--ink);opacity:.65}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,72px)}
+  .sec-head .idx{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--gold)}
+  .sec-title{font-family:'Bodoni Moda',serif;font-weight:500;line-height:.95;font-size:clamp(40px,6.2vw,92px);letter-spacing:-.01em}
+  .sec-title em{font-style:italic;color:var(--gold-bright)}
+  .sec-lead{max-width:420px;color:var(--bone);opacity:.78;font-weight:300;font-size:16px;line-height:1.6}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--cream);color:var(--ink);padding:clamp(80px,11vw,140px) 0}
+  .services .kicker{color:#9a7b27}
+  .services .sec-title em{color:#9a7b27}
+  .services .sec-lead{color:#5b5040;opacity:1}
+  .feature{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-bottom:58px;
+    border:1px solid #1c160d18;border-radius:4px;overflow:hidden;background:var(--ink);color:var(--cream);
+  }
+  .feature-txt{padding:clamp(30px,4vw,52px)}
+  .feature-txt .kicker{color:var(--gold)}
+  .feature-txt h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(30px,3.6vw,50px);line-height:1.02;margin:16px 0 16px}
+  .feature-txt h3 em{font-style:italic;color:var(--gold-bright)}
+  .feature-txt p{color:var(--bone);opacity:.8;font-weight:300;line-height:1.65;max-width:440px;font-size:15.5px}
+  .feature-txt .price{margin-top:26px;font-family:'Bodoni Moda',serif;font-size:20px;color:var(--gold-bright)}
+  .feature-txt .price b{font-weight:600}
+  .feature-media{position:relative;min-height:260px;overflow:hidden;background:#000}
+  .feature-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  .price-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+  .price-group h4{font-family:'Archivo';font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9a7b27;padding-bottom:16px;margin-bottom:6px;border-bottom:2px solid #1c160d}
+  .price-row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid #1c160d16}
+  .price-row .nm{font-family:'Bodoni Moda',serif;font-size:clamp(17px,1.7vw,20px);font-weight:500;white-space:nowrap}
+  .price-row .nm small{display:block;font-family:'Archivo';font-weight:400;font-size:11px;letter-spacing:.04em;color:#8c7d66;white-space:normal;margin-top:2px;text-transform:uppercase}
+  .price-row .dots{flex:1;border-bottom:1px dotted #1c160d40;transform:translateY(-4px)}
+  .price-row .pr{font-family:'Archivo';font-weight:700;font-size:15.5px;white-space:nowrap}
+  .price-row .pr i{font-style:normal;font-weight:500;font-size:10.5px;color:#8c7d66;letter-spacing:.08em;text-transform:uppercase;display:block;text-align:right;margin-bottom:1px}
+  .price-row{transition:padding-left .3s var(--ease)}
+  .price-row:hover{padding-left:12px}
+  .price-row:hover .nm{color:#9a7b27}
+  .price-row:hover .dots{border-bottom-color:#9a7b27}
+  .price-row .pr{transition:transform .3s var(--ease),color .3s}
+  .price-row:hover .pr{transform:scale(1.08);transform-origin:right;color:#9a7b27}
+  .services-cta{margin-top:60px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .services-cta .btn-gold{background:var(--ink);color:var(--cream)}
+  .services-cta .btn-gold:hover{box-shadow:0 14px 34px -12px rgba(0,0,0,.5)}
+  .services-cta p{font-family:'Bodoni Moda',serif;font-style:italic;color:#5b5040;font-size:16px}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{padding:clamp(80px,11vw,140px) 0;background:var(--ink);position:relative;overflow:hidden}
+  .gallery::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:140%;height:520px;
+    background:radial-gradient(60% 60% at 50% 0,rgba(201,162,74,.12),transparent 70%);pointer-events:none}
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+  .reel{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:9/16;background:#000;border:1px solid var(--line);cursor:pointer;transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+  .reel:hover{border-color:var(--gold);box-shadow:0 26px 60px -26px rgba(201,162,74,.55);transform:translateY(-6px)}
+  .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .reel:hover video{transform:scale(1.05)}
+  .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,.7),transparent 42%);pointer-events:none}
+  .reel .cap{position:absolute;left:18px;bottom:16px;z-index:2}
+  .reel .cap b{font-family:'Bodoni Moda',serif;font-size:20px;display:block;line-height:1}
+  .reel .cap span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
+  .reel .mute{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,10,9,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--cream);font-size:15px;transition:.25s}
+  .reel .mute:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .gallery-cta{margin-top:54px;text-align:center}
+
+  /* ---------- LOCATION ---------- */
+  .location{padding:clamp(80px,11vw,140px) 0;background:var(--ink-2)}
+  .loc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+  .loc-info .item{padding:24px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+  .loc-info .item:first-of-type{border-top:1px solid var(--line)}
+  .loc-info .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;flex:none;font-size:17px}
+  .loc-info .item h5{font-family:'Archivo';font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .loc-info .item p{font-family:'Bodoni Moda',serif;font-size:19px;line-height:1.4}
+  .loc-info .item p a:hover{color:var(--gold-bright)}
+  .loc-map{border-radius:8px;overflow:hidden;border:1px solid var(--line);min-height:380px;position:relative;filter:grayscale(.3) contrast(1.05)}
+  .loc-map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:invert(.92) hue-rotate(180deg)}
+
+  /* ---------- CONTACT / CTA ---------- */
+  .contact{padding:clamp(90px,13vw,170px) 0;position:relative;text-align:center;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 30%,rgba(201,162,74,.16),transparent 65%)}
+  .contact .inner{position:relative;z-index:2;max-width:840px;margin:0 auto}
+  .contact h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(44px,8vw,120px);line-height:.94;letter-spacing:-.01em}
+  .contact h2 em{font-style:italic;color:var(--gold-bright)}
+  .contact p{margin:26px auto 40px;max-width:480px;color:var(--bone);opacity:.82;font-weight:300;font-size:17px;line-height:1.6}
+  .contact .hero-cta{justify-content:center}
+  .contact .big-num{margin-top:44px;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--cream)}
+  .contact .big-num a{border-bottom:1px solid var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:50px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot .brand b{font-size:16px}
+  .foot-links{display:flex;gap:26px;font-size:13px}
+  .foot-links a{color:var(--muted);transition:.25s}
+  .foot-links a:hover{color:var(--gold-bright)}
+  .foot small{color:var(--muted);font-size:12px;width:100%;text-align:center;display:block;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);letter-spacing:.03em}
+
+  /* float whatsapp */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .3s var(--ease)}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+  .wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ripple 2.6s ease-out infinite;pointer-events:none}
+  .wa-float::after{animation-delay:1.3s}
+  @keyframes ripple{0%{transform:scale(1);opacity:.65}100%{transform:scale(2);opacity:0}}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero{min-height:auto}
+    .hero-right{min-height:64vh;order:-1}
+    .hero-photo{object-position:50% 36%}
+    .hero-left{padding:40px clamp(20px,5vw,64px) 64px}
+    .hero h1{font-size:clamp(48px,12vw,80px)}
+    .hero-right::before{background:linear-gradient(0deg,var(--ink) 2%,rgba(11,10,9,.2) 40%,rgba(11,10,9,.35) 100%)}
+    .cover-badge{width:104px;height:104px}
+    .feature{grid-template-columns:1fr}
+    .feature-media{min-height:340px;order:-1}
+    .price-cols{grid-template-columns:1fr}
+    .loc-grid{grid-template-columns:1fr}
+    .nav .btn{padding:10px 16px;font-size:12.5px}
+  }
+  @media(max-width:680px){
+    .reels{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+    .hero-meta{gap:24px}
+    .scrollcue{display:none}
+  }
+
+  /* mobile menu */
+  .mmenu{position:fixed;inset:0;z-index:99;background:var(--ink);transform:translateY(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:0 32px}
+  .mmenu.open{transform:none}
+  .mmenu a{font-family:'Bodoni Moda',serif;font-size:clamp(30px,9vw,46px);padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .mmenu a span{font-family:'Archivo';font-size:13px;color:var(--gold)}
+  .mmenu .mclose{position:absolute;top:24px;right:28px;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer}
+  .mmenu .btn{margin-top:34px;justify-content:center}
+
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none}
+    .marquee-track,.cover-badge .ring,.scrollcue i::after,.hero-photo,.hero::after,.wa-float::before,.wa-float::after,.btn-wa{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="mono serif">MR</span>
+      <span>
+        <b>Miriam Rodrigues</b>
+        <span>Cabeleireira</span>
+      </span>
+    </a>
+    <a class="btn btn-gold btn-wa" href="https://wa.me/5517997923442?text=Ol%C3%A1%20Miriam!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2Z"/></svg>Agendar horário</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag rv in">
+        <span class="ln"></span>
+        <span class="kicker">Cabeleireira · Hair Stylist</span>
+      </div>
+      <h1 class="rv in rv-d1">Beleza<br>que vira<span class="it">assinatura.</span></h1>
+      <p class="hero-sub rv in rv-d2">Loiros, mechas, tratamentos e cortes com técnica e olhar autoral. Cada cliente sai daqui com um design feito sob medida para você.</p>
+      <div class="hero-cta rv in rv-d3">
+        <a class="btn btn-gold btn-wa" href="https://wa.me/5517997923442?text=Ol%C3%A1%20Miriam!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2Z"/></svg>Agendar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos</a>
+      </div>
+      <div class="hero-meta rv in rv-d4">
+        <div class="m"><b>15+</b><span>Serviços</span></div>
+        <div class="m"><b>Loiros</b><span>Especialidade</span></div>
+        <div class="m"><b>Design</b><span>Personalizado</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-photo" src="assets/miriam.png" alt="Miriam Rodrigues, cabeleireira" />
+      <div class="cover-tag">
+        <div class="yr serif">Studio</div>
+        <small>Miriam Rodrigues</small>
+      </div>
+      <div class="cover-badge">
+        <svg class="ring" viewBox="0 0 160 160" width="160" height="160">
+          <defs><path id="circle" d="M80,80 m-64,0 a64,64 0 1,1 128,0 a64,64 0 1,1 -128,0"/></defs>
+          <text><textPath href="#circle">SUA BELEZA · NOSSA ASSINATURA · SUA BELEZA · </textPath></text>
+        </svg>
+        <p>desde<b>o 1º</b>fio</p>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue"><span>Role</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Luzes</span><span>Morena Iluminada</span><span>Botox Capilar</span><span>Progressiva</span><span>Mechas no Papel</span><span>Coloração</span><span>Mega Hair</span>
+    <span>Luzes</span><span>Morena Iluminada</span><span>Botox Capilar</span><span>Progressiva</span><span>Mechas no Papel</span><span>Coloração</span><span>Mega Hair</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker rv">Tabela de serviços</div>
+        <h2 class="sec-title rv rv-d1" style="margin-top:14px">Serviços <em>&amp;</em> preços</h2>
+      </div>
+      <p class="sec-lead rv rv-d2">Transparência total. Valores podem variar conforme o comprimento e o volume do cabelo — confirmamos tudo na avaliação.</p>
+    </div>
+
+    <!-- featured -->
+    <div class="feature rv">
+      <div class="feature-txt">
+        <div class="kicker">O carro-chefe</div>
+        <h3>Design <em>personalizado</em></h3>
+        <p>Uma consultoria completa para desenhar o visual ideal para o seu rosto, rotina e estilo. Cor, corte e tratamento pensados em conjunto — do diagnóstico ao resultado final.</p>
+        <div class="price"><b>Sob consulta</b> · avaliação personalizada</div>
+      </div>
+      <div class="feature-media">
+        <video src="assets/trabalho-1.mp4" autoplay muted loop playsinline></video>
+      </div>
+    </div>
+
+    <div class="price-cols">
+      <div class="price-group rv">
+        <h4>Cor &amp; Mechas</h4>
+        <div class="price-row"><span class="nm">Luzes</span><span class="dots"></span><span class="pr">R$ 300</span></div>
+        <div class="price-row"><span class="nm">Mechas no papel</span><span class="dots"></span><span class="pr">R$ 450</span></div>
+        <div class="price-row"><span class="nm">Morena iluminada</span><span class="dots"></span><span class="pr"><i>a partir de</i>R$ 230</span></div>
+        <div class="price-row"><span class="nm">Coloração</span><span class="dots"></span><span class="pr">R$ 150</span></div>
+        <div class="price-row"><span class="nm">Luzes <small>cabelo curto · masculino</small></span><span class="dots"></span><span class="pr">R$ 100</span></div>
+        <div class="price-row"><span class="nm">Teste de mecha</span><span class="dots"></span><span class="pr">R$ 35</span></div>
+      </div>
+      <div class="price-group rv rv-d1">
+        <h4>Tratamentos &amp; Alisamentos</h4>
+        <div class="price-row"><span class="nm">Hidratação</span><span class="dots"></span><span class="pr">R$ 60</span></div>
+        <div class="price-row"><span class="nm">Cauterização</span><span class="dots"></span><span class="pr">R$ 100</span></div>
+        <div class="price-row"><span class="nm">Botox capilar</span><span class="dots"></span><span class="pr">R$ 130</span></div>
+        <div class="price-row"><span class="nm">Selagem / Progressiva</span><span class="dots"></span><span class="pr">R$ 210</span></div>
+        <div class="price-row"><span class="nm">Progressiva sem formol</span><span class="dots"></span><span class="pr"><i>a partir de</i>R$ 250</span></div>
+        <div class="price-row"><span class="nm">Progressiva <small>estilo masculino</small></span><span class="dots"></span><span class="pr">R$ 100</span></div>
+      </div>
+      <div class="price-group rv rv-d2">
+        <h4>Cortes &amp; Finalização</h4>
+        <div class="price-row"><span class="nm">Corte</span><span class="dots"></span><span class="pr">R$ 70</span></div>
+        <div class="price-row"><span class="nm">Escova</span><span class="dots"></span><span class="pr">R$ 60</span></div>
+        <div class="price-row"><span class="nm">Manutenção mega hair</span><span class="dots"></span><span class="pr">R$ 200</span></div>
+      </div>
+    </div>
+
+    <div class="services-cta rv">
+      <a class="btn btn-gold btn-wa" href="https://wa.me/5517997923442?text=Ol%C3%A1%20Miriam!%20Quero%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2Z"/></svg>Quero agendar</a>
+      <p>Pagamento facilitado — fale comigo no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker rv">Resultados reais</div>
+        <h2 class="sec-title rv rv-d1" style="margin-top:14px">Trabalhos <em>no</em> espelho</h2>
+      </div>
+      <p class="sec-lead rv rv-d2">Antes e depois de verdade, gravados no atendimento. Toque para ativar o som.</p>
+    </div>
+    <div class="reels">
+      <div class="reel rv">
+        <video src="assets/trabalho-1.mp4" autoplay muted loop playsinline></video>
+        <button class="mute" aria-label="Som">🔇</button>
+        <div class="cap"><span>Loiros</span><b>Mechas &amp; luzes</b></div>
+      </div>
+      <div class="reel rv rv-d1">
+        <video src="assets/trabalho-2.mp4" autoplay muted loop playsinline></video>
+        <button class="mute" aria-label="Som">🔇</button>
+        <div class="cap"><span>Tratamento</span><b>Brilho &amp; saúde</b></div>
+      </div>
+      <div class="reel rv rv-d2">
+        <video src="assets/trabalho-3.mp4" autoplay muted loop playsinline></video>
+        <button class="mute" aria-label="Som">🔇</button>
+        <div class="cap"><span>Transformação</span><b>Resultado final</b></div>
+      </div>
+    </div>
+    <div class="gallery-cta rv">
+      <a class="btn btn-ghost" href="https://instagram.com/miriam_cabelereira" target="_blank" rel="noopener">Ver mais no Instagram · @miriam_cabelereira</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker rv">Onde me encontrar</div>
+        <h2 class="sec-title rv rv-d1" style="margin-top:14px">Localização</h2>
+      </div>
+      <p class="sec-lead rv rv-d2">Atendimento com hora marcada. Agende antes para garantir o seu horário.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info rv">
+        <div class="item">
+          <div class="ic">✆</div>
+          <div><h5>WhatsApp</h5><p><a href="https://wa.me/5517997923442" target="_blank" rel="noopener">(17) 99792-3442</a></p></div>
+        </div>
+        <div class="item">
+          <div class="ic">◎</div>
+          <div><h5>Instagram</h5><p><a href="https://instagram.com/miriam_cabelereira" target="_blank" rel="noopener">@miriam_cabelereira</a></p></div>
+        </div>
+        <div class="item">
+          <div class="ic">⌖</div>
+          <div><h5>Endereço</h5><p>Noroeste Paulista · região DDD 17<br><small style="font-family:Archivo;font-size:12px;color:var(--muted)">Envie seu endereço para inserirmos aqui</small></p></div>
+        </div>
+        <div class="item">
+          <div class="ic">◷</div>
+          <div><h5>Horários</h5><p>Seg a Sáb · com agendamento</p></div>
+        </div>
+      </div>
+      <div class="loc-map">
+        <iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=S%C3%A3o%20Jos%C3%A9%20do%20Rio%20Preto%20SP&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="wrap inner">
+    <div class="kicker rv">Vamos transformar</div>
+    <h2 class="rv rv-d1" style="margin-top:18px">Seu novo visual<br>começa com um <em>oi</em>.</h2>
+    <p class="rv rv-d2">Me chama no WhatsApp, conta o que você sonha para o seu cabelo e eu monto o atendimento ideal pra você.</p>
+    <div class="hero-cta rv rv-d3">
+      <a class="btn btn-gold btn-wa" href="https://wa.me/5517997923442?text=Ol%C3%A1%20Miriam!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2Z"/></svg>Agendar no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://instagram.com/miriam_cabelereira" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+    <div class="big-num serif rv rv-d4"><a href="https://wa.me/5517997923442" target="_blank" rel="noopener">(17) 99792-3442</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand">
+        <span class="mono serif">MR</span>
+        <span><b>Miriam Rodrigues</b><span>Cabeleireira</span></span>
+      </a>
+      <div class="foot-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#local">Localização</a>
+        <a href="https://instagram.com/miriam_cabelereira" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <small>© 2026 Miriam Rodrigues · Cabeleireira · Feito com carinho para realçar a sua beleza.</small>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5517997923442?text=Ol%C3%A1%20Miriam!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.2c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 3.5 0 6.8 1.4 9.3 3.8 2.5 2.5 3.8 5.8 3.8 9.3-.1 7.2-6 13-13.3 13zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<script>
+  // nav scroll state + progress bar
+  const hdr=document.getElementById('hdr');
+  const prog=document.getElementById('progress');
+  function onScroll(){
+    hdr.classList.toggle('scrolled',scrollY>40);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+  // reel sound toggle
+  document.querySelectorAll('.reel').forEach(reel=>{
+    const v=reel.querySelector('video'), btn=reel.querySelector('.mute');
+    function toggle(e){
+      e.stopPropagation();
+      // mute all others
+      document.querySelectorAll('.reel video').forEach(o=>{if(o!==v){o.muted=true;o.parentElement.querySelector('.mute').textContent='🔇';}});
+      v.muted=!v.muted;
+      btn.textContent=v.muted?'🔇':'🔊';
+      if(!v.muted){v.play();}
+    }
+    btn.onclick=toggle;
+    reel.onclick=toggle;
+  });
+</script>
+</body>
+</html>
